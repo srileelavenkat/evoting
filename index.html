@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ElectroVote — Secure Electronic Voting System</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav id="navbar">
+    <div class="nav-logo">⚡ Electro<span>Vote</span><span class="nav-badge">SECURE</span></div>
+    <div class="nav-actions" id="nav-actions">
+      <button class="btn btn-ghost" onclick="showPage('login')">Login</button>
+      <button class="btn btn-primary" onclick="showPage('register')">Register</button>
+    </div>
+  </nav>
+
+  <!-- ═══════════ TOAST ═══════════ -->
+  <div id="toast-container"></div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 1 — LANDING
+  ══════════════════════════════════════ -->
+  <div id="page-landing" class="page active">
+    <div class="landing-bg"></div>
+    <div class="landing-inner">
+      <div class="hero-eyebrow">🔒 End-to-End Encrypted · Zero-Knowledge Ballots</div>
+      <h1 class="hero-title">Democracy.<br>Secured by <span class="accent">Technology.</span></h1>
+      <p class="hero-sub">A tamper-proof, real-time electronic voting platform with cryptographic audit trails and complete ballot anonymity.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-xl" onclick="showPage('register')">Get Started — It's Free</button>
+        <button class="btn btn-ghost btn-xl" onclick="showPage('login')">Sign In →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">256-bit</div><div class="hstat-lbl">AES ENCRYPTION</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-num">100%</div><div class="hstat-lbl">ANONYMOUS BALLOTS</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-num">Real‑time</div><div class="hstat-lbl">LIVE RESULTS</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-num">24/7</div><div class="hstat-lbl">AUDIT TRAIL</div></div>
+      </div>
+      <div class="feature-cards">
+        <div class="feat-card">
+          <div class="feat-icon">🛡️</div>
+          <div class="feat-title">Tamper-Proof</div>
+          <div class="feat-desc">Every vote is cryptographically hashed and chained. No alteration possible.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">👁️‍🗨️</div>
+          <div class="feat-title">Fully Anonymous</div>
+          <div class="feat-desc">Voter identity is permanently separated from ballot content after submission.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📊</div>
+          <div class="feat-title">Live Results</div>
+          <div class="feat-desc">Real-time charts and leaderboards update instantly as votes come in.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">⚙️</div>
+          <div class="feat-title">Admin Control</div>
+          <div class="feat-desc">Create elections, manage voters, and monitor every action via audit log.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 2 — REGISTER
+  ══════════════════════════════════════ -->
+  <div id="page-register" class="page">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo">⚡ ElectroVote</div>
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-sub">Register to participate in secure elections.</p>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="e.g. Arjun Sharma"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" placeholder="arjun@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-pass" placeholder="Min. 6 characters"/>
+        </div>
+        <div class="form-group">
+          <label>Register as</label>
+          <select id="reg-role">
+            <option value="voter">🗳️ Voter</option>
+            <option value="admin">⚙️ Admin</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full btn-xl" onclick="doRegister()">Create Account</button>
+        <div class="auth-switch">Already registered? <a onclick="showPage('login')">Sign In here</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 3 — LOGIN
+  ══════════════════════════════════════ -->
+  <div id="page-login" class="page">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo">⚡ ElectroVote</div>
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-sub">Sign in to your secure voting account.</p>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••"/>
+        </div>
+        <button class="btn btn-primary btn-full btn-xl" onclick="doLogin()">Sign In</button>
+        <div class="divider-line"><span>or try a demo</span></div>
+        <div class="demo-btns">
+          <button class="btn btn-ghost btn-full" onclick="demoLogin('voter')">🗳️ Demo Voter</button>
+          <button class="btn btn-ghost btn-full" onclick="demoLogin('admin')">⚙️ Demo Admin</button>
+        </div>
+        <div class="auth-switch">No account? <a onclick="showPage('register')">Register here</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 4 — VOTER DASHBOARD
+  ══════════════════════════════════════ -->
+  <div id="page-voter-dashboard" class="page">
+    <div class="dashboard">
+      <div class="dash-header">
+        <div>
+          <h2 class="dash-greeting">Hello, <span id="voter-name-display">Voter</span> 👋</h2>
+          <p class="dash-meta" id="voter-date-display"></p>
+        </div>
+        <button class="btn btn-ghost" onclick="doLogout()">Sign Out</button>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Active Elections</div>
+          <div class="kpi-val c-blue" id="kpi-active">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Your Votes Cast</div>
+          <div class="kpi-val c-green" id="kpi-cast">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Closed Elections</div>
+          <div class="kpi-val c-purple" id="kpi-closed">0</div>
+        </div>
+      </div>
+      <div class="section-hdr">
+        <span class="pulse-dot"></span>
+        Live Elections
+        <span class="badge-live">LIVE</span>
+      </div>
+      <div class="election-grid" id="live-elections-grid"></div>
+      <div class="section-hdr">📊 Closed — View Results</div>
+      <div class="election-grid" id="closed-elections-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 5 — VOTING BOOTH
+  ══════════════════════════════════════ -->
+  <div id="page-voting" class="page">
+    <div class="vote-wrap">
+      <button class="back-btn" onclick="showPage('voter-dashboard')">← Back to Dashboard</button>
+      <div class="vote-progress-bar"><div class="vote-progress-fill" id="vote-progress"></div></div>
+      <h2 class="vote-title" id="voting-title">Election</h2>
+      <p class="vote-desc" id="voting-desc">Select your preferred candidate below and click Cast Ballot.</p>
+      <div class="candidate-list" id="candidate-list"></div>
+      <div class="vote-actions">
+        <button class="btn btn-ghost" onclick="showPage('voter-dashboard')">Cancel</button>
+        <button class="btn btn-success btn-xl" onclick="castVote()">🗳️ Cast Ballot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 6 — CONFIRMATION
+  ══════════════════════════════════════ -->
+  <div id="page-confirmation" class="page">
+    <div class="confirm-wrap">
+      <div class="confirm-card">
+        <div class="confirm-icon">✅</div>
+        <h2 class="confirm-title">Vote Confirmed!</h2>
+        <p class="confirm-sub">Your ballot has been encrypted and recorded anonymously. Your identity cannot be linked back to your vote.</p>
+        <div class="confirm-hash" id="confirm-hash">TXID: generating...</div>
+        <div class="confirm-actions">
+          <button class="btn btn-ghost" onclick="showPage('voter-dashboard')">Dashboard</button>
+          <button class="btn btn-primary" onclick="viewResultsFromConfirm()">📊 View Results</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 7 — RESULTS
+  ══════════════════════════════════════ -->
+  <div id="page-results" class="page">
+    <div class="results-wrap">
+      <button class="back-btn" onclick="goBackFromResults()">← Back</button>
+      <h2 class="results-title" id="results-title">Election Results</h2>
+      <p class="results-meta" id="results-meta"></p>
+
+      <div class="winner-banner" id="winner-banner">
+        <span class="winner-trophy">🏆</span>
+        <div>
+          <div class="winner-lbl">WINNER</div>
+          <div class="winner-name" id="winner-name">—</div>
+          <div class="winner-pct" id="winner-pct">—</div>
+        </div>
+      </div>
+
+      <div id="result-bars-list"></div>
+
+      <div class="charts-grid">
+        <div class="chart-box">
+          <div class="chart-label">Vote Distribution (Pie)</div>
+          <canvas id="pieChart" width="320" height="260"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-label">Candidate Comparison (Bar)</div>
+          <canvas id="barChart" width="320" height="260"></canvas>
+        </div>
+      </div>
+
+      <div class="results-footer">
+        <button class="btn btn-ghost" onclick="goBackFromResults()">← Back</button>
+        <button class="btn btn-primary" onclick="exportReport()">📄 Export Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 8 — ADMIN PANEL
+  ══════════════════════════════════════ -->
+  <div id="page-admin" class="page">
+    <div class="dashboard">
+      <div class="dash-header">
+        <div>
+          <h2 class="dash-greeting">Admin Panel <span class="accent">⚙️</span></h2>
+          <p class="dash-meta">Manage elections, candidates and voters</p>
+        </div>
+        <button class="btn btn-ghost" onclick="doLogout()">Sign Out</button>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-label">Total Elections</div><div class="kpi-val c-blue" id="adm-kpi-el">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Registered Voters</div><div class="kpi-val c-green" id="adm-kpi-voters">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Votes Cast</div><div class="kpi-val c-purple" id="adm-kpi-votes">0</div></div>
+      </div>
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="elections" onclick="switchTab(this,'elections')">🗳️ Elections</button>
+        <button class="tab-btn" data-tab="create" onclick="switchTab(this,'create')">➕ Create Election</button>
+        <button class="tab-btn" data-tab="voters" onclick="switchTab(this,'voters')">👥 Voters</button>
+        <button class="tab-btn" data-tab="logs" onclick="switchTab(this,'logs')">📋 Audit Log</button>
+      </div>
+
+      <!-- Tab: Elections -->
+      <div class="tab-panel active" id="tab-elections">
+        <div class="table-box">
+          <table class="data-table" id="admin-el-table">
+            <thead><tr><th>Election Name</th><th>Status</th><th>Candidates</th><th>Votes</th><th>Actions</th></tr></thead>
+            <tbody id="admin-el-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Create Election -->
+      <div class="tab-panel" id="tab-create">
+        <div class="create-form">
+          <div class="form-group">
+            <label>Election Title *</label>
+            <input type="text" id="new-el-title" placeholder="e.g. Student Council President 2025"/>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" id="new-el-desc" placeholder="Brief description"/>
+          </div>
+          <div class="form-group">
+            <label>Candidates <span style="color:var(--muted);font-size:.8rem">(minimum 2)</span></label>
+            <div id="cand-inputs"></div>
+            <button class="btn btn-ghost" style="margin-top:.5rem;font-size:.8rem" onclick="addCandInput()">+ Add Candidate</button>
+          </div>
+          <button class="btn btn-primary btn-xl" onclick="createElection()">🚀 Launch Election</button>
+        </div>
+      </div>
+
+      <!-- Tab: Voters -->
+      <div class="tab-panel" id="tab-voters">
+        <div class="table-box">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Registered</th><th>Status</th></tr></thead>
+            <tbody id="admin-voters-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Audit Log -->
+      <div class="tab-panel" id="tab-logs">
+        <div class="table-box">
+          <table class="data-table">
+            <thead><tr><th>Timestamp</th><th>Action</th><th>User</th><th>Details</th></tr></thead>
+            <tbody id="admin-logs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/voting.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
